@@ -1,0 +1,174 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CommodityType {
+  GENERAL
+  SUPPLEMENTS
+  CBD
+  ALCOHOL
+  HAZMAT
+}
+
+enum CarrierType {
+  NATIONAL
+  REGIONAL
+}
+
+enum OrderSource {
+  SHOPIFY
+  AMAZON
+  MANUAL
+}
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum ShipmentStatus {
+  PENDING
+  LABEL_GENERATED
+  IN_TRANSIT
+  DELIVERED
+  EXCEPTION
+}
+
+enum AlertType {
+  ELIGIBILITY_CHANGE
+  RATE_CHANGE
+  SERVICE_DISRUPTION
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  companyName  String
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  products     Product[]
+  orders       Order[]
+  shipments    Shipment[]
+  alerts       Alert[]
+}
+
+model Product {
+  id              String        @id @default(uuid())
+  userId          String
+  name            String
+  sku             String
+  commodityType   CommodityType @default(GENERAL)
+  weight          Float
+  description     String?
+  regulatoryNotes String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orders          Order[]
+
+  @@index([userId])
+  @@index([commodityType])
+}
+
+model Carrier {
+  id            String              @id @default(uuid())
+  name          String
+  code          String              @unique
+  type          CarrierType
+  baseRate      Float
+  active        Boolean             @default(true)
+  createdAt     DateTime            @default(now())
+  eligibilities CarrierEligibility[]
+  shipments     Shipment[]
+  alerts        Alert[]
+}
+
+model CarrierEligibility {
+  id            String        @id @default(uuid())
+  carrierId     String
+  commodityType CommodityType
+  eligible      Boolean       @default(true)
+  endorsements  String[]
+  restrictions  String?
+  updatedAt     DateTime      @updatedAt
+  carrier       Carrier       @relation(fields: [carrierId], references: [id], onDelete: Cascade)
+
+  @@unique([carrierId, commodityType])
+  @@index([commodityType, eligible])
+}
+
+model Order {
+  id               String      @id @default(uuid())
+  userId           String
+  productId        String
+  source           OrderSource @default(MANUAL)
+  externalOrderId  String?
+  recipientName    String
+  recipientAddress String
+  recipientCity    String
+  recipientState   String
+  recipientZip     String
+  quantity         Int         @default(1)
+  status           OrderStatus @default(PENDING)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product          Product     @relation(fields: [productId], references: [id])
+  shipment         Shipment?
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Shipment {
+  id             String         @id @default(uuid())
+  userId         String
+  orderId        String         @unique
+  carrierId      String
+  trackingNumber String?
+  rate           Float
+  status         ShipmentStatus @default(PENDING)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  user           User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  order          Order          @relation(fields: [orderId], references: [id])
+  carrier        Carrier        @relation(fields: [carrierId], references: [id])
+  label          Label?
+
+  @@index([userId])
+  @@index([status])
+}
+
+model Label {
+  id             String   @id @default(uuid())
+  shipmentId     String   @unique
+  labelUrl       String
+  endorsements   String[]
+  regulatoryMarks String[]
+  format         String   @default("PDF")
+  createdAt      DateTime @default(now())
+  shipment       Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+}
+
+model Alert {
+  id        String    @id @default(uuid())
+  userId    String
+  carrierId String
+  type      AlertType
+  message   String
+  read      Boolean   @default(false)
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  carrier   Carrier   @relation(fields: [carrierId], references: [id])
+
+  @@index([userId, read])
+}

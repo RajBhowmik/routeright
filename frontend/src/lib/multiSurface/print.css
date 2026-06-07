@@ -1,0 +1,264 @@
+/* ============================================================================
+   print.css — token-aware print stylesheet for apps GODMode generates.
+
+   PURPOSE
+   When a user prints a page (Cmd/Ctrl-P, "Save as PDF", or the pdf.ts helper's
+   window.print path), the on-screen app chrome — navigation, sidebars, sticky
+   headers, toolbars, floating buttons, toasts — is noise on paper. This sheet
+   strips that chrome, forces a high-contrast light render regardless of the
+   active [data-theme], lays content out for the printed page, and controls page
+   breaks so cards/tables/figures don't split awkwardly.
+
+   TOKENS ARE LAW
+   Every color/radius pulls from the SAME design-system custom properties the
+   app already injects (--color-fg, --color-bg, --color-border, --color-primary,
+   --radius-card, …). We never hardcode a hex. The only literals are the
+   print-domain constants CSS variables cannot express: physical page margins
+   (@page) and the absolute black/white safety floor used when a token is
+   somehow unresolved (so text can never print invisible).
+
+   USAGE
+     import "uiSystem/multiSurface/print.css";   // once, app-wide
+   Mark chrome you want hidden with [data-print="hide"] (or rely on the
+   role/landmark selectors below). Mark must-keep regions with
+   [data-print="keep"]. Force breaks with .print-break-before / -after.
+
+   ACCESSIBILITY
+   Forces a light, AA-contrasting render; expands abb- and link URLs so a
+   printed page is self-describing; never relies on color alone.
+   ============================================================================ */
+
+@media print {
+  /* ──────────────────────────────────────────────────────────────────────
+     Physical page — margins are a print-only physical dimension, so a raw
+     length here is correct (no token can express a paper margin).
+     ────────────────────────────────────────────────────────────────────── */
+  @page {
+    margin: 16mm 14mm;
+  }
+  @page :first {
+    margin-top: 18mm;
+  }
+
+  /* ──────────────────────────────────────────────────────────────────────
+     Force the LIGHT token set on paper. Printers render dark-theme surfaces
+     as muddy, ink-heavy blocks, so we re-point the runtime color vars to the
+     light defaults and ask the UA to honor a light scheme. Apps whose token
+     sheet defines explicit print/light values will have those win via
+     specificity; this is the safe floor. Absolute #000/#fff are the only
+     literals — an unresolved token must never print invisible.
+     ────────────────────────────────────────────────────────────────────── */
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light !important;
+    --color-bg: #ffffff;
+    --color-surface: #ffffff;
+    --color-fg: #111111;
+    --color-fg-muted: #444444;
+    --color-border: #cccccc;
+    --color-primary-fg: #ffffff;
+  }
+
+  /* Make the browser actually print background fills/colors we DO keep
+     (e.g. a primary CTA chip, table zebra). Without this most UAs drop them. */
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    /* Shadows/blur cost ink and don't reproduce — flatten them. */
+    box-shadow: none !important;
+    text-shadow: none !important;
+    filter: none !important;
+    /* Kill all motion on paper. */
+    transition: none !important;
+    animation: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: var(--color-fg, #111111) !important;
+    /* Let printed content reflow to natural height across pages. */
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    /* Crisp text on paper. */
+    -webkit-font-smoothing: auto;
+    text-rendering: optimizeLegibility;
+    /* Comfortable reading size for print. */
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  /* ──────────────────────────────────────────────────────────────────────
+     Hide app chrome. Covers semantic landmarks, common ARIA roles, and an
+     explicit opt-out attribute. Anything inside [data-print="keep"] is exempt.
+     ────────────────────────────────────────────────────────────────────── */
+  nav,
+  aside,
+  header[role="banner"],
+  footer[role="contentinfo"],
+  [role="navigation"],
+  [role="toolbar"],
+  [role="tablist"],
+  [role="menubar"],
+  [role="search"],
+  [role="dialog"],
+  [role="alertdialog"],
+  [role="tooltip"],
+  [aria-hidden="true"],
+  [data-print="hide"],
+  [data-sticky],
+  [data-toast],
+  .no-print,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Opt-back-in: a kept region (and its descendants) always prints. */
+  [data-print="keep"],
+  [data-print="keep"] * {
+    display: revert !important;
+  }
+
+  /* Neutralise sticky/fixed positioning so nothing floats over content or
+     repeats on every page. */
+  [style*="position:fixed"],
+  [style*="position: fixed"],
+  [style*="position:sticky"],
+  [style*="position: sticky"],
+  .sticky,
+  .fixed {
+    position: static !important;
+    inset: auto !important;
+  }
+
+  /* ──────────────────────────────────────────────────────────────────────
+     Main content occupies the full printable width.
+     ────────────────────────────────────────────────────────────────────── */
+  main,
+  [role="main"],
+  [data-print="content"] {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+  }
+
+  /* Surfaces print as flat, hairline-bordered blocks (token-driven). */
+  [data-print="content"] section,
+  .card,
+  [data-card],
+  figure,
+  table {
+    background: var(--color-surface, #ffffff) !important;
+    border: 1px solid var(--color-border, #cccccc) !important;
+    border-radius: var(--radius-card, 8px);
+  }
+
+  /* ──────────────────────────────────────────────────────────────────────
+     Typography & links — make the page self-describing on paper.
+     ────────────────────────────────────────────────────────────────────── */
+  a {
+    color: var(--color-fg, #111111) !important;
+    text-decoration: underline;
+  }
+  /* Expand external link targets after the text (skip in-page/JS/relative). */
+  a[href^="http"]::after,
+  a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    color: var(--color-fg-muted, #444444) !important;
+    word-break: break-all;
+  }
+  a[href^="#"]::after,
+  a[href^="/"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+  /* Expand abbreviations. */
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+    font-size: 0.85em;
+    color: var(--color-fg-muted, #444444) !important;
+  }
+
+  /* Code/pre wrap instead of clipping. */
+  pre,
+  code {
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    border: 1px solid var(--color-border, #cccccc) !important;
+    border-radius: var(--radius-input, 4px);
+  }
+
+  /* ──────────────────────────────────────────────────────────────────────
+     Page-break control.
+     ────────────────────────────────────────────────────────────────────── */
+  /* Never strand headings at the bottom of a page. */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    break-after: avoid-page;
+    page-break-after: avoid; /* legacy alias for older engines */
+  }
+  /* Keep atomic blocks intact across the fold. */
+  figure,
+  img,
+  svg,
+  table,
+  blockquote,
+  pre,
+  .card,
+  [data-card],
+  [data-print="avoid-break"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* Repeat table headers on every printed page. */
+  thead {
+    display: table-header-group;
+  }
+  tr,
+  td,
+  th {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  /* Avoid orphaned/widowed lines in flowing copy. */
+  p,
+  li {
+    orphans: 3;
+    widows: 3;
+  }
+  /* Explicit break utilities for layout authors. */
+  .print-break-before {
+    break-before: page;
+    page-break-before: always;
+  }
+  .print-break-after {
+    break-after: page;
+    page-break-after: always;
+  }
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Images never overflow the page box. */
+  img,
+  svg {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}

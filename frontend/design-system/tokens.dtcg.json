@@ -1,0 +1,151 @@
+{
+  "$description": "Design system for a logistics dashboard for SMBs (Data-dense tool)",
+  "color": {
+    "light": {
+      "bg": {
+        "$type": "color",
+        "$value": "oklch(0.985 0.0042 250)"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "oklch(1 0 250)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "oklch(0.22 0.0042 250)"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "oklch(0.46 0.0085 250)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "oklch(0.86 0.0085 250)"
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "oklch(0.54 0.0905 55)"
+      },
+      "primaryFg": {
+        "$type": "color",
+        "$value": "oklch(0.99 0.02 55)"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "oklch(0.54 0.0905 55)"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "oklch(0.62 0.1505 25)"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "oklch(0.54 0.107 150)"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "oklch(0.62 0.1411 75)"
+      }
+    },
+    "dark": {
+      "bg": {
+        "$type": "color",
+        "$value": "oklch(0.16 0.01 250)"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "oklch(0.21 0.012 250)"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "oklch(0.96 0.0056 250)"
+      },
+      "fgMuted": {
+        "$type": "color",
+        "$value": "oklch(0.78 0.0099 250)"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "oklch(0.3 0.012 250)"
+      },
+      "primary": {
+        "$type": "color",
+        "$value": "oklch(0.62 0.1035 55)"
+      },
+      "primaryFg": {
+        "$type": "color",
+        "$value": "oklch(0.99 0.02 55)"
+      },
+      "ring": {
+        "$type": "color",
+        "$value": "oklch(0.62 0.1035 55)"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "oklch(0.7 0.1505 25)"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "oklch(0.62 0.1223 150)"
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "oklch(0.7 0.1411 75)"
+      }
+    },
+    "chart": {
+      "1": {
+        "$type": "color",
+        "$value": "oklch(0.65 0.15 55)"
+      },
+      "2": {
+        "$type": "color",
+        "$value": "oklch(0.6 0.15 192.51)"
+      },
+      "3": {
+        "$type": "color",
+        "$value": "oklch(0.65 0.15 330.02)"
+      },
+      "4": {
+        "$type": "color",
+        "$value": "oklch(0.6 0.15 107.52)"
+      },
+      "5": {
+        "$type": "color",
+        "$value": "oklch(0.65 0.15 245.03)"
+      },
+      "6": {
+        "$type": "color",
+        "$value": "oklch(0.6 0.15 22.54)"
+      }
+    }
+  },
+  "radius": {
+    "button": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "card": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "input": {
+      "$type": "dimension",
+      "$value": "8px"
+    }
+  },
+  "motion": {
+    "fast": {
+      "$type": "duration",
+      "$value": "100ms"
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "160ms"
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "240ms"
+    }
+  }
+}

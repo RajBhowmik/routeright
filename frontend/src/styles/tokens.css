@@ -1,0 +1,54 @@
+/* Generated for a logistics dashboard for SMBs — Data-dense tool. Do not edit by hand. */
+:root {
+  color-scheme: light;
+  --color-bg: oklch(0.985 0.0042 250);
+  --color-surface: oklch(1 0 250);
+  --color-fg: oklch(0.22 0.0042 250);
+  --color-fg-muted: oklch(0.46 0.0085 250);
+  --color-border: oklch(0.86 0.0085 250);
+  --color-primary: oklch(0.54 0.0905 55);
+  --color-primary-fg: oklch(0.99 0.02 55);
+  --color-ring: oklch(0.54 0.0905 55);
+  --color-danger: oklch(0.62 0.1505 25);
+  --color-success: oklch(0.54 0.107 150);
+  --color-warning: oklch(0.62 0.1411 75);
+  --chart-1: oklch(0.65 0.15 55);
+  --chart-2: oklch(0.6 0.15 192.51);
+  --chart-3: oklch(0.65 0.15 330.02);
+  --chart-4: oklch(0.6 0.15 107.52);
+  --chart-5: oklch(0.65 0.15 245.03);
+  --chart-6: oklch(0.6 0.15 22.54);
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --motion-fast: 100ms;
+  --motion-base: 160ms;
+  --motion-slow: 240ms;
+  --ease-standard: cubic-bezier(.2,.8,.2,1);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: Inter, var(--font-sans);
+  --font-mono: JetBrains Mono, ui-monospace, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: oklch(0.16 0.01 250);
+  --color-surface: oklch(0.21 0.012 250);
+  --color-fg: oklch(0.96 0.0056 250);
+  --color-fg-muted: oklch(0.78 0.0099 250);
+  --color-border: oklch(0.3 0.012 250);
+  --color-primary: oklch(0.62 0.1035 55);
+  --color-primary-fg: oklch(0.99 0.02 55);
+  --color-ring: oklch(0.62 0.1035 55);
+  --color-danger: oklch(0.7 0.1505 25);
+  --color-success: oklch(0.62 0.1223 150);
+  --color-warning: oklch(0.7 0.1411 75);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

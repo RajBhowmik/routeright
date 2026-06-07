@@ -1,0 +1,128 @@
+{
+  "Button": {
+    "path": "components/ui/button.tsx",
+    "useFor": [
+      "primary",
+      "secondary",
+      "destructive actions"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "Card": {
+    "path": "components/ui/card.tsx",
+    "useFor": [
+      "content containers",
+      "dashboard modules",
+      "settings sections"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "Input": {
+    "path": "components/ui/input.tsx",
+    "useFor": [
+      "text entry"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "Select": {
+    "path": "components/ui/select.tsx",
+    "useFor": [
+      "choosing from options",
+      "relational fields (searchable)"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "Dialog": {
+    "path": "components/ui/dialog.tsx",
+    "useFor": [
+      "modals",
+      "confirmations"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "Tabs": {
+    "path": "components/ui/tabs.tsx",
+    "useFor": [
+      "sectioned content"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "Toast": {
+    "path": "components/ui/toast.tsx",
+    "useFor": [
+      "transient feedback"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "DataTable": {
+    "path": "components/app/data-table.tsx",
+    "useFor": [
+      "lists",
+      "records",
+      "admin tables"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "FormField": {
+    "path": "components/app/form-field.tsx",
+    "useFor": [
+      "labeled inputs with error/helper/success"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "AppShell": {
+    "path": "components/app/app-shell.tsx",
+    "useFor": [
+      "authenticated layout (sidebar + topnav)"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "PageHeader": {
+    "path": "components/app/page-header.tsx",
+    "useFor": [
+      "page title + actions"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "MetricCard": {
+    "path": "components/app/metric-card.tsx",
+    "useFor": [
+      "KPIs",
+      "stats"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "ChartCard": {
+    "path": "components/app/chart-card.tsx",
+    "useFor": [
+      "data visualization"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "EmptyState": {
+    "path": "components/app/empty-state.tsx",
+    "useFor": [
+      "no data",
+      "no results",
+      "first-use"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "LoadingState": {
+    "path": "components/app/loading-state.tsx",
+    "useFor": [
+      "skeletons",
+      "spinners"
+    ],
+    "doNotCreateAlternatives": true
+  },
+  "ErrorState": {
+    "path": "components/app/error-state.tsx",
+    "useFor": [
+      "errors",
+      "403",
+      "offline"
+    ],
+    "doNotCreateAlternatives": true
+  }
+}
